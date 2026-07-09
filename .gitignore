@@ -1,0 +1,9 @@
+# Dependencias (se generan con "npm install", no se suben)
+node_modules/
+
+# Variables de entorno reales (contienen tu contraseña de Supabase)
+.env
+
+# Archivos temporales del sistema operativo
+.DS_Store
+Thumbs.db
