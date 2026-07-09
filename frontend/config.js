@@ -18,5 +18,5 @@ window.API_BASE = 'http://localhost:3000/api';
 //    tu base de datos, así que no hay problema en que quede aquí.
 //    Si dejas estos dos valores vacíos, el sistema funciona igual
 //    de bien, solo sin las actualizaciones automáticas en vivo.
-window.SUPABASE_URL = '';
-window.SUPABASE_ANON_KEY = '';
+window.SUPABASE_URL = 'https://lokhdplwhnkvaoxblqqq.supabase.co';
+window.SUPABASE_ANON_KEY = 'Juandeme24$.';
