@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Venta de Pasajes — Sindicato San Lucas</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- qrcodejs removido -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="loginScreen">
+  <div class="login-glow"></div>
+  <div class="login-glow2"></div>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-shield"><svg viewBox="0 0 90 90" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d4a1f"/><stop offset="100%" stop-color="#1a7a3c"/></linearGradient><linearGradient id="carL" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4dd87a"/><stop offset="100%" stop-color="#1a7a3c"/></linearGradient></defs>
+  <circle cx="45" cy="45" r="45" fill="url(#skyL)"/>
+  <!-- Montañas -->
+  <path d="M0 60 L20 35 L38 60Z" fill="rgba(255,255,255,.07)"/>
+  <path d="M25 60 L50 18 L75 60Z" fill="rgba(255,255,255,.09)"/>
+  <path d="M60 60 L80 32 L90 60Z" fill="rgba(255,255,255,.06)"/>
+  <!-- Carretera -->
+  <rect x="0" y="60" width="90" height="30" fill="#444" rx="0"/>
+  <rect x="5" y="71" width="14" height="3" rx="1" fill="#f5c518" opacity=".8"/>
+  <rect x="29" y="71" width="14" height="3" rx="1" fill="#f5c518" opacity=".8"/>
+  <rect x="53" y="71" width="14" height="3" rx="1" fill="#f5c518" opacity=".8"/>
+  <rect x="77" y="71" width="10" height="3" rx="1" fill="#f5c518" opacity=".8"/>
+  <rect x="0" y="60" width="90" height="2" fill="#f5c518" opacity=".5"/>
+  <!-- Auto Noah lateral -->
+  <rect x="14" y="47" width="62" height="16" rx="4" fill="url(#carL)"/>
+  <path d="M24 47 Q27 33 34 30 L56 30 Q63 30 66 47Z" fill="url(#carL)"/>
+  <rect x="36" y="32" width="18" height="13" rx="2" fill="#b3e5fc" opacity=".9"/>
+  <path d="M26 46 Q28 34 33 31 L35 31 L35 46Z" fill="#b3e5fc" opacity=".75"/>
+  <rect x="72" y="52" width="6" height="6" rx="1" fill="#f5c518"/>
+  <rect x="12" y="52" width="5" height="5" rx="1" fill="#e74c3c"/>
+  <circle cx="28" cy="64" r="8" fill="#111"/><circle cx="28" cy="64" r="4" fill="#555"/><circle cx="28" cy="64" r="1.5" fill="#999"/>
+  <circle cx="62" cy="64" r="8" fill="#111"/><circle cx="62" cy="64" r="4" fill="#555"/><circle cx="62" cy="64" r="1.5" fill="#999"/>
+  <ellipse cx="45" cy="65" rx="36" ry="3" fill="rgba(0,0,0,.4)"/>
+  <!-- Texto SAN LUCAS -->
+  <text x="45" y="82" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="9" font-weight="900" fill="#f5c518" letter-spacing="2">SAN LUCAS</text>
+  <!-- Estrellas -->
+  <circle cx="10" cy="12" r="1.5" fill="#f5c518" opacity=".7"/>
+  <circle cx="80" cy="8" r="2" fill="#f5c518" opacity=".5"/>
+  <circle cx="72" cy="20" r="1" fill="#fff" opacity=".4"/>
+</svg></div>
+      <h1>SINDICATO SAN LUCAS</h1>
+      <p>Sistema de Venta de Pasajes · Bolivia</p>
+    </div>
+
+    <!-- BOTONES PÚBLICOS ARRIBA -->
+    <div class="login-public-btns" style="margin-bottom:16px;">
+      <button class="pub-login-btn" onclick="showPublicSale()"><i class="fas fa-ticket-alt"></i> Comprar Pasaje</button>
+      <button class="pub-login-btn" onclick="showPublicAvail()"><i class="fas fa-calendar-check"></i> Disponibilidad</button>
+    </div>
+    <div class="login-divider" style="margin-bottom:16px;"><hr><span>Acceso al sistema</span><hr></div>
+
+    <div class="login-error" id="loginError">❌ Usuario o contraseña incorrectos</div>
+    <div class="form-group">
+      <label><i class="fas fa-user"></i> Usuario</label>
+      <input type="text" id="loginUser" placeholder="Ingrese su usuario" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-lock"></i> Contraseña</label>
+      <input type="password" id="loginPass" placeholder="Ingrese su contraseña">
+    </div>
+    <button class="btn-login" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> INGRESAR AL SISTEMA</button>
+    <div class="login-divider"><hr><span>Acceso rápido</span><hr></div>
+    <div class="quick-users">
+      <div class="quick-grid">
+        <button class="qbtn" onclick="setLogin('admin','admin123')"><span class="qbtn-icon">👑</span><div><strong>Administrador</strong><br><small>admin / admin123</small></div></button>
+        <button class="qbtn" onclick="setLogin('vendedor1','vend123')"><span class="qbtn-icon">🎫</span><div><strong>Vendedor</strong><br><small>vendedor1 / vend123</small></div></button>
+        <button class="qbtn" onclick="setLogin('consulta','cons123')"><span class="qbtn-icon">🔍</span><div><strong>Consulta</strong><br><small>consulta / cons123</small></div></button>
+        <button class="qbtn" onclick="setLogin('conductor1','cond123')"><span class="qbtn-icon">🚗</span><div><strong>Conductor</strong><br><small>conductor1 / cond123</small></div></button>
+      </div>
+    </div>
+    <div class="login-footer">
+      <i class="fas fa-shield-alt"></i> Acceso seguro · Datos en base local · v3.0
+    </div>
+  </div>
+</div>
+
+<!-- ===== PANTALLA PÚBLICA ===== -->
+<div id="publicScreen">
+  <div class="pub-hero">
+    <div class="pub-hero-badge"><i class="fas fa-globe"></i> Venta Pública en Línea</div>
+    <h1>🚐 SINDICATO SAN LUCAS</h1>
+    <p>Reserve su pasaje sin necesidad de crear una cuenta</p>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button class="pub-btn-sec" onclick="showPublicAvail()"><i class="fas fa-calendar-check"></i> Ver Disponibilidad</button>
+      <button class="pub-btn-sec" onclick="volverLogin()"><i class="fas fa-arrow-left"></i> Inicio / Login</button>
+    </div>
+  </div>
+  <div class="pub-container">
+    <!-- Pasos -->
+    <div class="pub-card">
+      <div class="pub-card-header"><i class="fas fa-route" style="font-size:20px"></i><h3>Reservar Pasaje</h3></div>
+      <div class="pub-card-body">
+        <div class="pub-steps" id="pubSteps">
+          <div class="pub-step active" id="pstep1">1 Datos</div>
+          <div class="pub-step" id="pstep2">2 Ruta</div>
+          <div class="pub-step" id="pstep3">3 Asiento</div>
+          <div class="pub-step" id="pstep4">4 Pago</div>
+        </div>
+        <!-- Paso 1: Datos pasajero -->
+        <div id="pubPaso1">
+          <div class="pub-row">
+            <div class="pub-field"><label>Nombres *</label><input type="text" id="pub_nombres" placeholder="Nombres del pasajero"></div>
+            <div class="pub-field"><label>Apellidos *</label><input type="text" id="pub_apellidos" placeholder="Apellidos"></div>
+          </div>
+          <div class="pub-row">
+            <div class="pub-field"><label>Carnet de Identidad *</label><input type="text" id="pub_ci" placeholder="Número de CI"></div>
+            <div class="pub-field"><label>Teléfono</label><input type="text" id="pub_tel" placeholder="Celular (opcional)"></div>
+          </div>
+          <button class="pub-btn" onclick="pubNext(1)">Siguiente <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <!-- Paso 2: Ruta y auto -->
+        <div id="pubPaso2" style="display:none">
+          <div class="pub-field"><label>Ruta / Auto *</label>
+            <select id="pub_auto" onchange="pubCargarAuto()"><option value="">-- Seleccione ruta y auto --</option></select>
+          </div>
+          <div class="pub-row" style="margin-top:4px">
+            <div class="pub-field"><label>Fecha de Viaje *</label><input type="date" id="pub_fecha" onchange="pubCargarAuto()"></div>
+            <div class="pub-field"><label>Precio (Bs)</label><input type="text" id="pub_precio_show" readonly style="background:var(--gris2);font-weight:700;color:var(--verde)"></div>
+          </div>
+          <div id="pub_ruta_info" style="display:none" class="pub-info-box"></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="pub-btn" style="background:var(--gris2);color:var(--gris4)" onclick="pubBack(2)">← Atrás</button>
+            <button class="pub-btn" onclick="pubNext(2)">Siguiente <i class="fas fa-arrow-right"></i></button>
+          </div>
+        </div>
+        <!-- Paso 3: Asiento -->
+        <div id="pubPaso3" style="display:none">
+          <div class="pub-info-box" id="pub_auto_info">Seleccione un auto primero</div>
+          <div class="pub-legend">
+            <span><span class="pub-leg-dot" style="background:var(--verde)"></span>Libre</span>
+            <span><span class="pub-leg-dot" style="background:var(--gris2)"></span>Ocupado</span>
+            <span><span class="pub-leg-dot" style="background:var(--amarillo)"></span>Chofer</span>
+            <span><span class="pub-leg-dot" style="background:var(--azul)"></span>Su selección</span>
+          </div>
+          <div class="pub-seat-grid" id="pub_seats"></div>
+          <div id="pub_seat_sel" style="display:none" class="pub-info-box">✅ Asiento <strong id="pub_seat_num">—</strong> seleccionado — <span id="pub_seat_ubic">—</span></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="pub-btn" style="background:var(--gris2);color:var(--gris4)" onclick="pubBack(3)">← Atrás</button>
+            <button class="pub-btn" onclick="pubNext(3)">Confirmar y Pagar <i class="fas fa-qrcode"></i></button>
+          </div>
+        </div>
+        <!-- Paso 4: QR Pago -->
+        <div id="pubPaso4" style="display:none">
+          <div style="text-align:center;margin-bottom:16px">
+            <div style="font-size:14px;font-weight:700;color:var(--gris4);margin-bottom:6px">Escanee para pagar su reserva</div>
+            <div class="qr-monto" id="pub_monto_qr">Bs 0.-</div>
+            <div style="display:flex;justify-content:center;margin:12px 0"><div id="pub_qr_code"></div></div>
+            <div class="qr-instruccion">Use Tigo Money, SimplePay o cualquier app bancaria</div>
+            <div class="qr-metodos">
+              <span class="qr-badge-metodo qr-qr-tigo">Tigo Money</span>
+              <span class="qr-badge-metodo qr-simplepay">SimplePay</span>
+              <span class="qr-badge-metodo qr-efectivo">QR Bancario</span>
+            </div>
+          </div>
+          <div class="pub-info-box" id="pub_resumen_pago"></div>
+          <div style="margin-top:14px;display:flex;gap:8px">
+            <button class="pub-btn" style="background:var(--gris2);color:var(--gris4)" onclick="pubBack(4)">← Atrás</button>
+            <button class="pub-btn" onclick="confirmarReserva()"><i class="fas fa-check-circle"></i> CONFIRMAR RESERVA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal boleto público -->
+<div class="modal-overlay" id="modalBoletoPublico">
+  <div class="modal">
+    <div class="modal-header" style="background:linear-gradient(135deg,#062a14,var(--verde));">
+      <h3><i class="fas fa-ticket-alt"></i> ¡Reserva Confirmada!</h3>
+      <button class="modal-close" onclick="closeModal('modalBoletoPublico');volverLogin()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div id="boletoPublicoContent"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="closeModal('modalBoletoPublico');volverLogin()">Volver al Inicio</button>
+        <button class="btn btn-primary" onclick="imprimirBoletoPublico()"><i class="fas fa-print"></i> Imprimir Boleto</button>
+        <button class="btn btn-warning" onclick="closeModal('modalBoletoPublico');showPublicSale()"><i class="fas fa-plus"></i> Nueva Reserva</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app">
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="brand-shield"><svg viewBox="0 0 44 44" width="26" height="26" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="26" width="38" height="12" rx="2" fill="#333"/><rect x="4" y="28" width="12" height="3" rx="1" fill="#f5c518" opacity=".8"/><rect x="26" y="28" width="12" height="3" rx="1" fill="#f5c518" opacity=".8"/><rect x="6" y="18" width="32" height="10" rx="3" fill="#25a550"/><path d="M10 18 Q12 10 16 9 L28 9 Q32 9 34 18Z" fill="#25a550"/><rect x="17" y="10" width="10" height="7" rx="1" fill="#b3e5fc" opacity=".85"/><rect x="34" y="21" width="5" height="4" rx="1" fill="#f5c518"/><rect x="5" y="21" width="4" height="4" rx="1" fill="#e74c3c" opacity=".8"/><circle cx="14" cy="33" r="5" fill="#111"/><circle cx="14" cy="33" r="2.5" fill="#555"/><circle cx="30" cy="33" r="5" fill="#111"/><circle cx="30" cy="33" r="2.5" fill="#555"/></svg></div>
+      <div class="brand-text">
+        <h2>SINDICATO SAN LUCAS</h2>
+        <p>Sistema de Venta de Pasajes</p>
+      </div>
+    </div>
+    <div class="nav-menu" id="navMenu">
+      <div class="nav-item">
+        <button class="nav-btn active" onclick="showSection('dash')"><i class="fas fa-tachometer-alt"></i> Inicio</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="showSection('usuarios')"><i class="fas fa-users"></i> Usuarios ▾</button>
+        <div class="dropdown">
+          <div class="dd-item" onclick="showSection('usuarios');openModal('modalUsuario','Crear Nuevo Usuario')"><i class="fas fa-user-plus"></i> Crear Nuevo Usuario</div>
+          <div class="dd-item" onclick="showSection('usuarios')"><i class="fas fa-list"></i> Listar Usuarios</div>
+          <div class="dd-item" onclick="showSection('usuarios');focusSearch('searchUsuarios')"><i class="fas fa-search"></i> Buscar Usuario</div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="showSection('autos')"><i class="fas fa-car"></i> Autos ▾</button>
+        <div class="dropdown">
+          <div class="dd-item" onclick="showSection('autos');openModal('modalAuto','Registrar Auto')"><i class="fas fa-car-side"></i> Registrar Auto</div>
+          <div class="dd-item" onclick="showSection('autos')"><i class="fas fa-list"></i> Listar Autos</div>
+          <div class="dd-item" onclick="showSection('rutas')"><i class="fas fa-route"></i> Rutas y Horarios</div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="showSection('oficinas')"><i class="fas fa-building"></i> Oficinas</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="showSection('pasajes')"><i class="fas fa-ticket-alt"></i> Pasajes</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="showSection('consultas')"><i class="fas fa-search"></i> Consultas</button>
+      </div>
+      <div class="nav-item">
+        <button class="nav-btn" onclick="showSection('reportes')"><i class="fas fa-chart-bar"></i> Reportes</button>
+      </div>
+      <div class="nav-item" id="analisisNav" style="display:none">
+        <button class="nav-btn" onclick="showSection('analisis')"><i class="fas fa-chart-pie"></i> Análisis</button>
+      </div>
+      <div class="nav-item" id="dbreportNav">
+        <button class="nav-btn" onclick="showSection('dbreport')"><i class="fas fa-database"></i> Base de Datos</button>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="user-badge">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div class="user-info">
+          <p id="userName">Administrador</p>
+          <span id="userRol">admin</span>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="showPublicSale()" style="background:rgba(245,197,24,0.2);border-color:rgba(245,197,24,0.4);color:var(--amarillo)" title="Venta Pública"><i class="fas fa-globe"></i> Venta Web</button>
+      <button class="btn-logout" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Salir</button>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div id="dashSection" class="page-section">
+      <!-- Hero Banner con foto del pueblo -->
+      <div class="town-banner">
+        <img src="/mnt/user-data/uploads/1779736919218_image.png" alt="San Lucas, Bolivia" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div style="display:none;width:100%;height:180px;background:linear-gradient(135deg,#062a14,#1a7a3c);align-items:center;justify-content:center;font-size:60px">🏔️</div>
+        <div class="town-banner-overlay">
+          <div>
+            <h3>🏔️ San Lucas, Chuquisaca — Bolivia</h3>
+            <p>Municipio de San Lucas · Rutas interprovinciales e interdepartamentales</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero con accesos rápidos -->
+      <div class="dash-hero">
+        <div style="flex:1">
+          <h2>Sindicato Mixto de Transportistas<br>"SAN LUCAS"</h2>
+          <p id="dashDate">Cargando...</p>
+          <div class="dash-hero-btns">
+            <button class="dash-hero-btn yellow" onclick="showPublicSale()"><i class="fas fa-globe"></i> Abrir Venta Pública</button>
+            <button class="dash-hero-btn" onclick="copyPublicLink()"><i class="fas fa-link"></i> Copiar Link</button>
+            <button class="dash-hero-btn" onclick="showSection('pasajes');abrirVentaPasaje()"><i class="fas fa-plus"></i> Nueva Venta</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PANEL DE CONTROL ===== -->
+      <div class="control-panel" id="controlPanel">
+        <div class="cp-header">
+          <i class="fas fa-th-large"></i>
+          <h3>Panel de Control</h3>
+          <span>Accesos rápidos del sistema</span>
+        </div>
+        <div class="cp-grid">
+          <button class="cp-btn cp-green" onclick="showSection('pasajes');abrirVentaPasaje()">
+            <div class="cp-icon"><i class="fas fa-plus-circle"></i></div>
+            <div class="cp-label">Nueva Venta</div>
+            <div class="cp-sub">Registrar pasaje</div>
+          </button>
+          <button class="cp-btn cp-blue" onclick="showSection('consultas')">
+            <div class="cp-icon"><i class="fas fa-search"></i></div>
+            <div class="cp-label">Consultas</div>
+            <div class="cp-sub">Buscar pasajeros</div>
+          </button>
+          <button class="cp-btn cp-yellow" onclick="showPublicSale()">
+            <div class="cp-icon"><i class="fas fa-globe"></i></div>
+            <div class="cp-label">Venta Pública</div>
+            <div class="cp-sub">Portal web</div>
+          </button>
+          <button class="cp-btn cp-purple" onclick="showSection('reportes')">
+            <div class="cp-icon"><i class="fas fa-chart-bar"></i></div>
+            <div class="cp-label">Reportes</div>
+            <div class="cp-sub">Ver estadísticas</div>
+          </button>
+          <button class="cp-btn cp-teal" onclick="showSection('usuarios');openModal('modalUsuario')">
+            <div class="cp-icon"><i class="fas fa-user-plus"></i></div>
+            <div class="cp-label">Nuevo Usuario</div>
+            <div class="cp-sub">Gestionar accesos</div>
+          </button>
+          <button class="cp-btn cp-orange" onclick="showSection('autos');openModal('modalAuto')">
+            <div class="cp-icon"><i class="fas fa-car-side"></i></div>
+            <div class="cp-label">Registrar Auto</div>
+            <div class="cp-sub">Flota vehicular</div>
+          </button>
+          <button class="cp-btn cp-red" onclick="showSection('analisis')" id="cpAnalisisBtn" style="display:none">
+            <div class="cp-icon"><i class="fas fa-chart-pie"></i></div>
+            <div class="cp-label">Análisis</div>
+            <div class="cp-sub">Solo admin</div>
+          </button>
+          <button class="cp-btn cp-gray" onclick="showSection('dbreport')">
+            <div class="cp-icon"><i class="fas fa-database"></i></div>
+            <div class="cp-label">Base de Datos</div>
+            <div class="cp-sub">Estado del sistema</div>
+          </button>
+        </div>
+        <!-- Barra de estado -->
+        <div class="cp-status-bar">
+          <div class="cp-status-item"><i class="fas fa-circle" style="color:var(--verde2)"></i> Sistema activo</div>
+          <div class="cp-status-item"><i class="fas fa-clock"></i> <span id="cpClock">--:--</span></div>
+          <div class="cp-status-item"><i class="fas fa-ticket-alt"></i> <span id="cpHoyCount">0</span> pasajes hoy</div>
+          <div class="cp-status-item"><i class="fas fa-database"></i> localStorage OK</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card stat-green">
+          <div class="stat-top"><div class="stat-icon green"><i class="fas fa-ticket-alt"></i></div><span class="stat-badge badge-up" id="boletosHoyBadge">+0 hoy</span></div>
+          <div class="stat-num" id="totalBoletos">0</div><div class="stat-label">Total Pasajes</div>
+        </div>
+        <div class="stat-card stat-yellow">
+          <div class="stat-top"><div class="stat-icon yellow"><b style="font-size:12px">Bs</b></div><span class="stat-badge badge-up" id="ingresosHoyBadge">hoy</span></div>
+          <div class="stat-num" id="totalIngresos">0</div><div class="stat-label">Ingresos Totales (Bs)</div>
+        </div>
+        <div class="stat-card stat-blue">
+          <div class="stat-top"><div class="stat-icon blue"><i class="fas fa-car"></i></div><span class="stat-badge badge-warn" id="autosBadge">registrados</span></div>
+          <div class="stat-num" id="totalAutos">0</div><div class="stat-label">Autos Registrados</div>
+        </div>
+        <div class="stat-card stat-red">
+          <div class="stat-top"><div class="stat-icon red"><i class="fas fa-clock"></i></div><span class="stat-badge badge-warn">pendientes</span></div>
+          <div class="stat-num" id="totalReservas">0</div><div class="stat-label">Reservas Pendientes</div>
+        </div>
+      </div>
+
+      <!-- Reservas recientes -->
+      <div class="reservas-strip" id="reservasStrip" style="display:none">
+        <h3><i class="fas fa-clock" style="color:var(--naranja)"></i> Reservas con Pago Pendiente</h3>
+        <div id="reservasList"></div>
+      </div>
+
+      <!-- Flota de vehículos -->
+      <div class="dash-card" style="margin-bottom:20px">
+        <h3 style="font-family:'Oswald',sans-serif;font-size:16px;margin-bottom:16px;display:flex;align-items:center;gap:8px"><i class="fas fa-car" style="color:var(--verde2)"></i> Nuestra Flota — Vehículos del Sindicato</h3>
+        <div class="fleet-gallery">
+          <div class="fleet-card">
+            <img class="fleet-img" src="/mnt/user-data/uploads/1779736895274_image.png" alt="Toyota Noah" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="fleet-img-placeholder" style="display:none">🚐</div>
+            <div class="fleet-card-body">
+              <h4>Toyota Noah</h4>
+              <p>Vehículo principal del sindicato · Interprovincial</p>
+              <div class="fleet-card-stats">
+                <div class="fleet-stat"><div class="fnum">7</div><div class="flbl">Asientos</div></div>
+                <div class="fleet-stat"><div class="fnum" id="fleetNoahCount">0</div><div class="flbl">Unidades</div></div>
+                <div class="fleet-stat"><div class="fnum">Bs 60</div><div class="flbl">Precio</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="fleet-card">
+            <img class="fleet-img" src="/mnt/user-data/uploads/1779736905952_image.png" alt="Toyota Ipsum" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="fleet-img-placeholder" style="display:none">🚗</div>
+            <div class="fleet-card-body">
+              <h4>Toyota Ipsum / Minivan</h4>
+              <p>Servicio interprovincial e interdepartamental</p>
+              <div class="fleet-card-stats">
+                <div class="fleet-stat"><div class="fnum">7–10</div><div class="flbl">Asientos</div></div>
+                <div class="fleet-stat"><div class="fnum" id="fleetOtroCount">0</div><div class="flbl">Unidades</div></div>
+                <div class="fleet-stat"><div class="fnum">Bs 80</div><div class="flbl">Precio</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <h3><i class="fas fa-route"></i> Rutas Activas del Día</h3>
+          <div class="route-list">
+            <div class="route-item"><div class="route-dot green"></div><div class="route-info"><strong>San Lucas → Sucre</strong><span>10:00 · 14:00 · 17:00</span></div><span class="route-badge badge-green">Activa</span></div>
+            <div class="route-item"><div class="route-dot yellow"></div><div class="route-info"><strong>San Lucas → Tarija</strong><span>06:00 · 16:00</span></div><span class="route-badge badge-yellow">Activa</span></div>
+            <div class="route-item"><div class="route-dot green"></div><div class="route-info"><strong>Sucre → Puna</strong><span>12:00</span></div><span class="route-badge badge-green">Activa</span></div>
+            <div class="route-item"><div class="route-dot green"></div><div class="route-info"><strong>San Lucas → Camargo</strong><span>06:00</span></div><span class="route-badge badge-green">Activa</span></div>
+            <div class="route-item"><div class="route-dot yellow"></div><div class="route-info"><strong>Tarija → San Lucas</strong><span>14:00 · 17:00</span></div><span class="route-badge badge-yellow">Activa</span></div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3><i class="fas fa-clock"></i> Actividad Reciente</h3>
+          <div class="activity-list" id="dashActivity"></div>
+        </div>
+      </div>
+      <div class="dash-card" style="margin-top:20px">
+        <h3><i class="fas fa-chart-line"></i> Ventas por Destino (Hoy)</h3>
+        <div class="bar-chart" id="dashBarChart" style="padding:10px 0;"></div>
+      </div>
+    </div>
+
+    <!-- USUARIOS -->
+    <div id="usuariosSection" class="page-section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-icon"><i class="fas fa-users"></i></div>
+          <div><h2>Gestión de Usuarios</h2><p>Administre los usuarios del sistema</p></div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modalUsuario','Crear Nuevo Usuario')"><i class="fas fa-plus"></i> Nuevo Usuario</button>
+      </div>
+      <div class="table-container">
+        <div class="table-header">
+          <h3><i class="fas fa-users"></i> Lista de Usuarios</h3>
+          <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchUsuarios" placeholder="Buscar usuario..." oninput="filterTable('tableUsuarios',this.value)"></div>
+        </div>
+        <table><thead><tr><th>ID</th><th>Login</th><th>Nombres</th><th>Apellidos</th><th>Rol</th><th>Oficina</th><th>Teléfono</th><th>Email</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="tableUsuarios"></tbody></table>
+      </div>
+    </div>
+
+    <!-- AUTOS -->
+    <div id="autosSection" class="page-section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-icon"><i class="fas fa-car"></i></div>
+          <div><h2>Gestor de Autos</h2><p>Administre los vehículos del sindicato</p></div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modalAuto','Registrar Auto')"><i class="fas fa-plus"></i> Nuevo Auto</button>
+      </div>
+      <div class="info-box info-green"><i class="fas fa-info-circle" style="margin-top:2px"></i><div><strong>Vehículos del sindicato:</strong> Noah (7 pasajeros), Minivan (10 pasajeros), Ipsum (7 pasajeros)</div></div>
+      <div class="table-container">
+        <div class="table-header">
+          <h3><i class="fas fa-car"></i> Flota Vehicular</h3>
+          <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchAutos" placeholder="Buscar auto..." oninput="filterTable('tableAutos',this.value)"></div>
+        </div>
+        <table><thead><tr><th>ID</th><th>Placa</th><th>Tipo</th><th>Conductor</th><th>Asientos</th><th>Ruta</th><th>Terminal</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="tableAutos"></tbody></table>
+      </div>
+    </div>
+
+    <!-- OFICINAS -->
+    <div id="oficinasSection" class="page-section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-icon"><i class="fas fa-building"></i></div>
+          <div><h2>Gestor de Oficinas</h2><p>Administre las sedes del sindicato</p></div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('modalOficina','Registrar Oficina')"><i class="fas fa-plus"></i> Nueva Oficina</button>
+      </div>
+      <div class="table-container">
+        <div class="table-header">
+          <h3><i class="fas fa-building"></i> Oficinas del Sindicato</h3>
+          <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchOficinas" placeholder="Buscar oficina..." oninput="filterTable('tableOficinas',this.value)"></div>
+        </div>
+        <table><thead><tr><th>ID</th><th>Nombre</th><th>Ciudad</th><th>Administrador</th><th>Dirección</th><th>Teléfono</th><th>Email</th><th>Acciones</th></tr></thead>
+        <tbody id="tableOficinas"></tbody></table>
+      </div>
+    </div>
+
+    <!-- RUTAS -->
+    <div id="rutasSection" class="page-section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-icon"><i class="fas fa-route"></i></div>
+          <div><h2>Rutas y Horarios</h2><p>Información de rutas interprovinciales e interdepartamentales</p></div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h3><i class="fas fa-calendar-alt"></i> Horarios Oficiales — Sindicato San Lucas</h3>
+        <table class="rutas-table">
+          <thead><tr><th>Origen</th><th>Destino</th><th>Horario</th><th>Tipo de Servicio</th></tr></thead>
+          <tbody>
+            <tr><td>🏘️ San Lucas</td><td>🏙️ Sucre</td><td><span class="badge badge-green">10:00 AM</span></td><td>Interprovincial</td></tr>
+            <tr><td>🏘️ San Lucas</td><td>🏙️ Sucre</td><td><span class="badge badge-green">14:00 PM</span></td><td>Interprovincial</td></tr>
+            <tr><td>🏘️ San Lucas</td><td>🏙️ Sucre</td><td><span class="badge badge-green">17:00 PM</span></td><td>Interprovincial</td></tr>
+            <tr><td>🏙️ Sucre</td><td>🏘️ San Lucas</td><td><span class="badge badge-blue">10:00 AM</span></td><td>Interprovincial</td></tr>
+            <tr><td>🏙️ Sucre</td><td>🏘️ San Lucas</td><td><span class="badge badge-blue">14:00 PM</span></td><td>Interprovincial</td></tr>
+            <tr><td>🏙️ Sucre</td><td>🏘️ San Lucas</td><td><span class="badge badge-blue">17:00 PM</span></td><td>Interprovincial</td></tr>
+            <tr><td>🏙️ Sucre</td><td>🏡 Puna</td><td><span class="badge badge-yellow">12:00 PM</span></td><td>Interprovincial</td></tr>
+            <tr><td>🏙️ Sucre</td><td>🌄 Belén</td><td><span class="badge badge-yellow">13:00 PM</span></td><td>Interprovincial</td></tr>
+            <tr><td>🏘️ Camargo</td><td>🏘️ San Lucas</td><td><span class="badge badge-orange">14:30 PM</span></td><td>Interprovincial</td></tr>
+            <tr><td>🏘️ San Lucas</td><td>🏔️ Camargo</td><td><span class="badge badge-orange">06:00 AM</span></td><td>Interprovincial</td></tr>
+            <tr><td>🌆 Tarija</td><td>🏘️ San Lucas</td><td><span class="badge badge-red">14:00 PM</span></td><td>Interdepartamental</td></tr>
+            <tr><td>🌆 Tarija</td><td>🏘️ San Lucas</td><td><span class="badge badge-red">17:00 PM</span></td><td>Interdepartamental</td></tr>
+            <tr><td>🏘️ San Lucas</td><td>🌆 Tarija</td><td><span class="badge badge-red">06:00 AM</span></td><td>Interdepartamental</td></tr>
+            <tr><td>🏘️ San Lucas</td><td>🌆 Tarija</td><td><span class="badge badge-red">16:00 PM</span></td><td>Interdepartamental</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PASAJES -->
+    <div id="pasajesSection" class="page-section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-icon"><i class="fas fa-ticket-alt"></i></div>
+          <div><h2>Gestor de Pasajes</h2><p>Venta y registro de boletos de viaje</p></div>
+        </div>
+        <button class="btn btn-primary" onclick="abrirVentaPasaje()"><i class="fas fa-plus"></i> Nueva Venta</button>
+      </div>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-box" style="background:var(--gris2);border:1px solid var(--gris2)"><i class="fas fa-search" style="color:var(--gris3)"></i><input type="text" id="searchPasajes" placeholder="Buscar pasaje..." oninput="filterTable('tablePasajes',this.value)" style="color:var(--gris4);"></div>
+          <select class="field-group select" id="filterDestino" onchange="filterPasajes()" style="padding:10px 14px;border:1.5px solid var(--gris2);border-radius:9px;background:var(--gris1);font-size:13px;">
+            <option value="">Todos los destinos</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-secondary btn-sm" onclick="exportarCSV()"><i class="fas fa-download"></i> Exportar</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <div class="table-header">
+          <h3><i class="fas fa-ticket-alt"></i> Registro de Pasajes</h3>
+          <span style="color:rgba(255,255,255,0.7);font-size:13px;" id="pasajeCount">0 pasajes</span>
+        </div>
+        <table><thead><tr><th>Boleto</th><th>Pasajero</th><th>CI</th><th>Auto/Tipo</th><th>Origen</th><th>Destino</th><th>Asiento</th><th>Hr Salida</th><th>Fecha</th><th>Precio</th><th>Acciones</th></tr></thead>
+        <tbody id="tablePasajes"></tbody></table>
+      </div>
+    </div>
+
+    <!-- CONSULTAS -->
+    <div id="consultasSection" class="page-section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-icon"><i class="fas fa-search"></i></div>
+          <div><h2>Consulta de Clientes</h2><p>Búsqueda y consulta de pasajeros y sus viajes</p></div>
+        </div>
+      </div>
+      <div class="panel-form" style="margin-bottom:20px;">
+        <div class="panel-form-header"><h3><i class="fas fa-search"></i> Buscar Pasajero</h3></div>
+        <div class="panel-form-body">
+          <div class="field-row cols-3">
+            <div class="field-group">
+              <label>Buscar por</label>
+              <select id="consultaTipo">
+                <option value="nombre">Nombre / Apellido</option>
+                <option value="ci">Carnet de Identidad</option>
+                <option value="boleto">Número de Boleto</option>
+                <option value="destino">Destino</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Término de búsqueda</label>
+              <input type="text" id="consultaQuery" placeholder="Ingrese el término..." onkeydown="if(event.key==='Enter')buscarConsulta()">
+            </div>
+            <div class="field-group">
+              <label>Fecha (opcional)</label>
+              <input type="date" id="consultaFecha">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-secondary" onclick="limpiarConsulta()"><i class="fas fa-times"></i> Limpiar</button>
+            <button class="btn btn-primary" onclick="buscarConsulta()"><i class="fas fa-search"></i> Buscar</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-container" id="consultaResultados" style="display:none">
+        <div class="table-header"><h3><i class="fas fa-list"></i> Resultados de Búsqueda</h3><span style="color:rgba(255,255,255,0.7);font-size:13px;" id="consultaCount"></span></div>
+        <table><thead><tr><th>Boleto</th><th>Nombres</th><th>Apellidos</th><th>CI</th><th>Auto</th><th>Origen</th><th>Destino</th><th>Asiento</th><th>Hora Salida</th><th>Fecha</th><th>Precio</th><th>Acciones</th></tr></thead>
+        <tbody id="tableConsultas"></tbody></table>
+      </div>
+      <!-- Nómina de pasajeros -->
+      <div class="dash-card" style="margin-top:20px;">
+        <h3><i class="fas fa-clipboard-list"></i> Nómina General de Pasajeros</h3>
+        <table><thead><tr><th>Boleto</th><th>Pasajero</th><th>CI</th><th>Destino</th><th>Auto</th><th>Asiento</th><th>Precio</th><th>Fecha</th></tr></thead>
+        <tbody id="tableNomina"></tbody></table>
+      </div>
+    </div>
+
+    <!-- REPORTES -->
+    <div id="reportesSection" class="page-section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-icon"><i class="fas fa-chart-bar"></i></div>
+          <div><h2>Reporte del Día</h2><p>Lista de ventas y estadísticas diarias</p></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-warning" onclick="window.print()"><i class="fas fa-print"></i> Imprimir</button>
+          <button class="btn btn-blue" onclick="generarReporte()"><i class="fas fa-sync"></i> Actualizar</button>
+        </div>
+      </div>
+      <div class="panel-form" style="margin-bottom:20px;">
+        <div class="panel-form-header"><h3><i class="fas fa-filter"></i> Filtros de Reporte</h3></div>
+        <div class="panel-form-body">
+          <div class="field-row cols-3">
+            <div class="field-group"><label>Fecha</label><input type="date" id="rptFecha"></div>
+            <div class="field-group"><label>Oficina</label>
+              <select id="rptOficina"><option value="">Todas las oficinas</option></select>
+            </div>
+            <div class="field-group"><label>Tipo de Auto</label>
+              <select id="rptTipoAuto"><option value="">Todos</option><option>Noah</option><option>Minivan</option><option>Ipsum</option></select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" onclick="generarReporte()"><i class="fas fa-chart-bar"></i> Generar Reporte</button>
+          </div>
+        </div>
+      </div>
+      <div id="printArea">
+        <div id="reportContent" class="dash-card">
+          <div class="no-data"><i class="fas fa-chart-bar"></i><p>Seleccione filtros y haga clic en "Generar Reporte"</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANÁLISIS -->
+    <div id="analisisSection" class="page-section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-icon"><i class="fas fa-chart-pie"></i></div>
+          <div><h2>Análisis de Resultados</h2><p>Estadísticas y métricas del sistema</p></div>
+        </div>
+        <button class="btn btn-primary" onclick="renderAnalisis()"><i class="fas fa-sync"></i> Actualizar</button>
+      </div>
+      <div class="stats-grid" id="analisisStats"></div>
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-bar"></i> Ventas por Destino</h3>
+          <div class="bar-chart" id="analisisBarDestino"></div>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-car"></i> Uso por Tipo de Auto</h3>
+          <div class="bar-chart" id="analisisBarAuto"></div>
+        </div>
+      </div>
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <h3><i class="fas fa-calendar-week"></i> Ventas por Horario</h3>
+          <div class="bar-chart" id="analisisBarHorario"></div>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fas fa-building"></i> Ventas por Oficina</h3>
+          <div class="bar-chart" id="analisisBarOficina"></div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h3><i class="fas fa-table"></i> Tabla de Análisis Detallado</h3>
+        <table><thead><tr><th>Métrica</th><th>Valor</th><th>Porcentaje</th><th>Estado</th></tr></thead>
+        <tbody id="tablaAnalisis"></tbody></table>
+      </div>
+    </div>
+
+    <!-- DB REPORT -->
+    <div id="dbreportSection" class="page-section">
+      <div class="section-header">
+        <div class="section-title">
+          <div class="section-icon" style="background:linear-gradient(135deg,var(--azul),var(--azul2))"><i class="fas fa-database"></i></div>
+          <div><h2>Reporte de Base de Datos</h2><p>Estado y métricas del almacenamiento local (localStorage)</p></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-warning" onclick="exportarDB()"><i class="fas fa-download"></i> Exportar DB</button>
+          <button class="btn btn-primary" onclick="renderDBReport()"><i class="fas fa-sync"></i> Actualizar</button>
+        </div>
+      </div>
+      <!-- Estado conexión -->
+      <div class="dash-card" style="margin-bottom:20px;border-left:5px solid var(--verde);">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <div style="font-size:48px;">🗄️</div>
+          <div style="flex:1">
+            <h3 style="font-family:'Oswald',sans-serif;font-size:20px;margin-bottom:4px;color:var(--verde3)">Conexión a Base de Datos</h3>
+            <div id="dbStatusBadge" class="db-status-ok"><div class="db-pulse"></div> CONECTADO — localStorage activo</div>
+            <p id="dbStatusMsg" style="font-size:12px;color:var(--gris3);margin-top:6px;">Sistema de persistencia local en el navegador del usuario.</p>
+          </div>
+          <div id="dbSizeInfo" style="text-align:right">
+            <div style="font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;color:var(--azul)" id="dbSizeVal">0 KB</div>
+            <div style="font-size:12px;color:var(--gris3)">Tamaño utilizado</div>
+          </div>
+        </div>
+      </div>
+      <!-- Estadísticas -->
+      <div class="db-report-grid">
+        <div class="db-stat-card">
+          <h4><i class="fas fa-ticket-alt" style="color:var(--verde2)"></i> Pasajes en BD</h4>
+          <div class="db-stat-val" id="db_pasajes_count">0</div>
+          <div class="db-stat-sub" id="db_pasajes_sub">registros almacenados</div>
+        </div>
+        <div class="db-stat-card">
+          <h4><i class="fas fa-users" style="color:var(--azul)"></i> Usuarios en BD</h4>
+          <div class="db-stat-val" id="db_users_count">0</div>
+          <div class="db-stat-sub">cuentas de acceso</div>
+        </div>
+        <div class="db-stat-card">
+          <h4><i class="fas fa-car" style="color:var(--amarillo2)"></i> Autos en BD</h4>
+          <div class="db-stat-val" id="db_autos_count">0</div>
+          <div class="db-stat-sub">vehículos registrados</div>
+        </div>
+        <div class="db-stat-card">
+          <h4><i class="fas fa-building" style="color:var(--rojo)"></i> Oficinas en BD</h4>
+          <div class="db-stat-val" id="db_oficinas_count">0</div>
+          <div class="db-stat-sub">sedes registradas</div>
+        </div>
+      </div>
+      <!-- Info técnica -->
+      <div class="dash-card" style="margin-bottom:20px;">
+        <h3 style="font-family:'Oswald',sans-serif;font-size:16px;margin-bottom:16px;"><i class="fas fa-info-circle" style="color:var(--azul)"></i> Información de la Base de Datos</h3>
+        <div id="dbInfoRows">
+          <div class="db-info-row"><label>Tipo de almacenamiento</label><span>localStorage (navegador)</span></div>
+          <div class="db-info-row"><label>Clave principal</label><span>sanlucas_db</span></div>
+          <div class="db-info-row"><label>Capacidad máxima</label><span>~5 MB por origen</span></div>
+          <div class="db-info-row"><label>Persistencia</label><span>Permanente (hasta limpieza manual)</span></div>
+          <div class="db-info-row"><label>Último guardado</label><span id="db_last_save">—</span></div>
+          <div class="db-info-row"><label>Versión del sistema</label><span>San Lucas v3.0</span></div>
+          <div class="db-info-row"><label>Siguiente ID pasajes</label><span id="db_next_id">—</span></div>
+          <div class="db-info-row"><label>Actividad registrada</label><span id="db_activity_count">—</span></div>
+        </div>
+      </div>
+      <!-- Log de operaciones -->
+      <div class="dash-card">
+        <h3 style="font-family:'Oswald',sans-serif;font-size:16px;margin-bottom:16px;"><i class="fas fa-list-alt" style="color:var(--verde2)"></i> Log de Operaciones de BD</h3>
+        <div class="table-container" style="box-shadow:none;">
+          <table class="db-log-table">
+            <thead><tr><th>#</th><th>Timestamp</th><th>Operación</th><th>Tabla</th><th>Detalle</th><th>Estado</th></tr></thead>
+            <tbody id="dbLogTable"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
+          <button class="btn btn-secondary btn-sm" onclick="limpiarLog()"><i class="fas fa-trash"></i> Limpiar Log</button>
+          <button class="btn btn-warning btn-sm" onclick="window.print()"><i class="fas fa-print"></i> Imprimir Reporte</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /app -->
+
+<!-- ===== MODALES ===== -->
+<!-- Modal Usuario -->
+<div class="modal-overlay" id="modalUsuario">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3 id="usuarioModalTitle"><i class="fas fa-user-plus"></i> Crear Nuevo Usuario</h3>
+      <button class="modal-close" onclick="closeModal('modalUsuario')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="u_edit_id">
+      <div class="field-row cols-2">
+        <div class="field-group"><label>Login *</label><input type="text" id="u_login" placeholder="usuario123"></div>
+        <div class="field-group"><label>Contraseña</label><input type="password" id="u_pass" placeholder="mín. 6 caracteres"></div>
+      </div>
+      <div class="field-row cols-2">
+        <div class="field-group"><label>Nombres *</label><input type="text" id="u_nombres" placeholder="Nombres"></div>
+        <div class="field-group"><label>Apellidos</label><input type="text" id="u_apellidos" placeholder="Apellidos"></div>
+      </div>
+      <div class="field-row cols-2">
+        <div class="field-group"><label>Rol *</label>
+          <select id="u_rol"><option value="admin">Administrador</option><option value="vendedor">Vendedor</option><option value="consulta">Solo Consulta</option><option value="conductor">Conductor</option></select>
+        </div>
+        <div class="field-group"><label>Oficina</label>
+          <select id="u_oficina"><option>Sucre</option><option>San Lucas</option><option>Puna</option><option>Tarija</option><option>Camargo</option></select>
+        </div>
+      </div>
+      <div class="field-row cols-2">
+        <div class="field-group"><label>Teléfono</label><input type="text" id="u_telefono" placeholder="72892186"></div>
+        <div class="field-group"><label>Email</label><input type="email" id="u_email" placeholder="usuario@email.com"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" onclick="closeModal('modalUsuario')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveUsuario()"><i class="fas fa-save"></i> Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Auto -->
+<div class="modal-overlay" id="modalAuto">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3 id="autoModalTitle"><i class="fas fa-car"></i> Registrar Auto</h3>
+      <button class="modal-close" onclick="closeModal('modalAuto')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="a_edit_id">
+      <div class="field-row cols-2">
+        <div class="field-group"><label>Placa *</label><input type="text" id="a_placa" placeholder="1234ABC"></div>
+        <div class="field-group"><label>Tipo *</label>
+          <select id="a_tipo" onchange="autoSetAsientos(this.value)"><option>Noah</option><option>Minivan</option><option>Ipsum</option></select>
+        </div>
+      </div>
+      <div class="field-row cols-2">
+        <div class="field-group"><label>Conductor</label><input type="text" id="a_conductor" placeholder="Nombre del conductor"></div>
+        <div class="field-group"><label>N° Asientos</label><input type="number" id="a_asientos" value="7" min="1" max="15"></div>
+      </div>
+      <div class="field-row cols-2">
+        <div class="field-group"><label>Ruta Asignada</label>
+          <select id="a_ruta">
+            <option>San Lucas → Sucre</option><option>Sucre → San Lucas</option><option>San Lucas → Tarija</option><option>Tarija → San Lucas</option><option>Sucre → Puna</option><option>San Lucas → Camargo</option><option>Camargo → San Lucas</option><option>Sucre → Belén</option>
+          </select>
+        </div>
+        <div class="field-group"><label>Terminal</label>
+          <select id="a_terminal"><option>Sucre</option><option>San Lucas</option><option>Puna</option><option>Tarija</option><option>Camargo</option></select>
+        </div>
+      </div>
+      <div class="field-row cols-2">
+        <div class="field-group"><label>Color</label><input type="text" id="a_color" placeholder="Blanco"></div>
+        <div class="field-group"><label>Estado</label>
+          <select id="a_estado"><option>Disponible</option><option>En ruta</option><option>Mantenimiento</option><option>Fuera de servicio</option></select>
+        </div>
+      </div>
+      <div class="field-group" style="margin-bottom:16px;"><label>Propietario</label><input type="text" id="a_propietario" placeholder="Nombre del propietario"></div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" onclick="closeModal('modalAuto')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveAuto()"><i class="fas fa-save"></i> Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Oficina -->
+<div class="modal-overlay" id="modalOficina">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3 id="oficinaModalTitle"><i class="fas fa-building"></i> Registrar Oficina</h3>
+      <button class="modal-close" onclick="closeModal('modalOficina')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="o_edit_id">
+      <div class="field-row cols-2">
+        <div class="field-group"><label>Nombre *</label><input type="text" id="o_nombre" placeholder="Oficina Sucre"></div>
+        <div class="field-group"><label>Ciudad *</label><input type="text" id="o_ciudad" placeholder="Sucre"></div>
+      </div>
+      <div class="field-row cols-2">
+        <div class="field-group"><label>Administrador</label><input type="text" id="o_admin" placeholder="Nombre del responsable"></div>
+        <div class="field-group"><label>Teléfono</label><input type="text" id="o_telefono" placeholder="72892186"></div>
+      </div>
+      <div class="field-group" style="margin-bottom:16px;"><label>Dirección</label><input type="text" id="o_direccion" placeholder="Plaza Trigo Arce, San Lucas"></div>
+      <div class="field-group" style="margin-bottom:16px;"><label>Email</label><input type="email" id="o_email" placeholder="oficina@sanlucas.com"></div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" onclick="closeModal('modalOficina')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveOficina()"><i class="fas fa-save"></i> Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Venta de Pasaje -->
+<div class="modal-overlay" id="modalPasaje">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h3><i class="fas fa-ticket-alt"></i> Gestión de Pasaje</h3>
+      <button class="modal-close" onclick="closeModal('modalPasaje')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <!-- Datos del pasajero -->
+        <div>
+          <h4 style="font-family:'Oswald',sans-serif;font-size:15px;margin-bottom:14px;color:var(--gris4);display:flex;align-items:center;gap:8px;"><i class="fas fa-user" style="color:var(--verde2)"></i> Datos del Pasajero</h4>
+          <input type="hidden" id="p_edit_id">
+          <div class="field-group" style="margin-bottom:12px;"><label>Nombres *</label><input type="text" id="p_nombres" placeholder="Nombre del pasajero"></div>
+          <div class="field-group" style="margin-bottom:12px;"><label>Apellidos *</label><input type="text" id="p_apellidos" placeholder="Apellidos del pasajero"></div>
+          <div class="field-group" style="margin-bottom:12px;"><label>Carnet de Identidad *</label><input type="text" id="p_ci" placeholder="Número de CI"></div>
+          <div class="field-row cols-2" style="margin-bottom:12px;">
+            <div class="field-group"><label>Teléfono</label><input type="text" id="p_telefono" placeholder="Celular"></div>
+            <div class="field-group"><label>Edad</label><input type="number" id="p_edad" placeholder="25" min="1"></div>
+          </div>
+          <h4 style="font-family:'Oswald',sans-serif;font-size:15px;margin:16px 0 14px;color:var(--gris4);display:flex;align-items:center;gap:8px;"><i class="fas fa-route" style="color:var(--verde2)"></i> Datos del Viaje</h4>
+          <div class="field-group" style="margin-bottom:12px;"><label>Seleccionar Auto *</label>
+            <select id="p_auto" onchange="cargarDatosAuto()">
+              <option value="">-- Seleccione un auto --</option>
+            </select>
+          </div>
+          <div class="field-row cols-2" style="margin-bottom:12px;">
+            <div class="field-group"><label>Tipo de Auto</label><input type="text" id="p_tipo" readonly style="background:var(--gris2)"></div>
+            <div class="field-group"><label>Precio (Bs) *</label><input type="number" id="p_precio" placeholder="60" min="0"></div>
+          </div>
+          <div class="field-row cols-2" style="margin-bottom:12px;">
+            <div class="field-group"><label>Origen</label><input type="text" id="p_origen" readonly style="background:var(--gris2)"></div>
+            <div class="field-group"><label>Destino</label><input type="text" id="p_destino" readonly style="background:var(--gris2)"></div>
+          </div>
+          <div class="field-row cols-2" style="margin-bottom:12px;">
+            <div class="field-group"><label>Hora de Salida</label><input type="text" id="p_hora" readonly style="background:var(--gris2)"></div>
+            <div class="field-group"><label>Fecha de Salida</label><input type="date" id="p_fecha"></div>
+          </div>
+          <div class="field-row cols-2">
+            <div class="field-group"><label>Asiento Seleccionado</label><input type="text" id="p_asiento" readonly style="background:var(--gris2);font-weight:700;color:var(--verde);"></div>
+            <div class="field-group"><label>Ubicación</label><input type="text" id="p_ubicacion" readonly style="background:var(--gris2)"></div>
+          </div>
+        </div>
+        <!-- Asientos -->
+        <div>
+          <h4 style="font-family:'Oswald',sans-serif;font-size:15px;margin-bottom:14px;color:var(--gris4);display:flex;align-items:center;gap:8px;"><i class="fas fa-chair" style="color:var(--verde2)"></i> Selección de Asientos</h4>
+          <div class="seat-layout" id="seatContainer">
+            <div class="no-data" style="padding:30px 0;"><i class="fas fa-car" style="font-size:36px"></i><p>Seleccione un auto para ver los asientos</p></div>
+          </div>
+          <div id="selectedSeatInfo" style="margin-top:12px;display:none;">
+            <div class="info-box info-green"><i class="fas fa-check-circle"></i><div>Asiento <strong id="selectedSeatNum">-</strong> seleccionado — <span id="selectedSeatUbic">-</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions" style="margin-top:20px;">
+        <button class="btn btn-secondary" onclick="closeModal('modalPasaje')">Cancelar</button>
+        <button class="btn btn-primary" onclick="savePasaje()"><i class="fas fa-save"></i> Registrar y Generar Boleto</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Boleto -->
+<div class="modal-overlay" id="modalBoleto">
+  <div class="modal">
+    <div class="modal-header" style="background:linear-gradient(135deg,#062a14,var(--verde));">
+      <h3><i class="fas fa-ticket-alt"></i> Boleto de Pasaje Generado</h3>
+      <button class="modal-close" onclick="closeModal('modalBoleto')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div id="boletoContent"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;">
+        <button class="btn btn-secondary" onclick="closeModal('modalBoleto')">Cerrar</button>
+        <button class="btn btn-primary" onclick="imprimirBoleto()"><i class="fas fa-print"></i> Imprimir Boleto</button>
+        <button class="btn btn-warning" onclick="nuevoPasaje()"><i class="fas fa-plus"></i> Nuevo Pasaje</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toastContainer"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<!-- Supabase Realtime: opcional, solo se activa si configuras SUPABASE_URL/KEY en config.js -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="realtime.js"></script>
+</body>
+</html>
